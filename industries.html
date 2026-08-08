@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Industries served by NexaForce Solutions - Hospitality, Manufacturing, Retail, Logistics, Healthcare, Agriculture, Security.">
+    <title>Industries We Serve | NexaForce Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo">
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            
+            <div class="nav-lang-switcher">
+                <i class="fas fa-globe"></i>
+                <select id="langSwitcherTop" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="si">සිංහල</option>
+                </select>
+            </div>
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="industries.html" class="active">Industries</a></li>
+                <li><a href="employers.html">For Employers</a></li>
+                <li><a href="job-seekers.html">For Job Seekers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero" style="padding: 5rem 0 3rem;">
+        <div class="container">
+            <h1>Industries We Serve</h1>
+            <p>Providing skilled and dedicated workforce across Sri Lanka's leading sectors.</p>
+        </div>
+    </header>
+
+    <!-- Industry Grid -->
+    <section class="section section-bg-white">
+        <div class="container">
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-hotel card-icon"></i>
+                    <h3>Hospitality & Tourism</h3>
+                    <p>Supplying well-trained hotel staff, waitstaff, housekeeping, and kitchen assistants to maintain the high standards of Sri Lanka's tourism industry.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-industry card-icon"></i>
+                    <h3>Manufacturing & Factories</h3>
+                    <p>Providing reliable factory workers, machine operators, and assembly line staff capable of maintaining high productivity in demanding environments.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shopping-bag card-icon"></i>
+                    <h3>Retail & Sales</h3>
+                    <p>Sourcing energetic customer service representatives, store clerks, and cashiers who provide an excellent front-line experience for your customers.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-truck-loading card-icon"></i>
+                    <h3>Logistics & Warehousing</h3>
+                    <p>Delivering heavy lifters, inventory clerks, and drivers to keep your supply chain moving efficiently without delays.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hospital-user card-icon"></i>
+                    <h3>Healthcare Support</h3>
+                    <p>Supplying essential non-clinical staff including ward assistants, cleaners, and administrative personnel to keep healthcare facilities running smoothly.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-broom card-icon"></i>
+                    <h3>Facilities Management & Cleaning</h3>
+                    <p>Providing thorough and trustworthy janitorial staff and maintenance workers for corporate offices, malls, and public spaces.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-leaf card-icon"></i>
+                    <h3>Agriculture & Plantations</h3>
+                    <p>With our strong roots in the Central Province, we specialize in providing dedicated labor for estate and plantation work, essential to Sri Lanka's agriculture.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <h3>Security Services</h3>
+                    <p>Supplying vigilant and thoroughly vetted security personnel to safeguard your commercial, industrial, or residential properties.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="employers.html" class="btn btn-primary">Hire For Your Industry</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Simplified for brevity) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo mb-1">
+                        <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo-footer">
+                    </a>
+                    <p>Your trusted partner for non-IT recruitment and workforce staffing across Sri Lanka.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone-alt"></i> <span>+94 76 999 0269</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>dharunashan433@gmail.com</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ta,si',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

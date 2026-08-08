@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | NexaForce Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Login Screen --- */
+        #login-screen {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0b0f19 0%, #1e293b 100%);
+            position: absolute;
+            top: 0; left: 0; z-index: 1000;
+        }
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-box img { height: 60px; margin-bottom: 2rem; }
+        .login-box h2 { margin-bottom: 1.5rem; color: var(--primary-color); }
+        .login-box input {
+            width: 100%; padding: 0.75rem; margin-bottom: 1rem;
+            border: 1px solid #cbd5e1; border-radius: 6px;
+        }
+        .login-box button { width: 100%; }
+        .error-msg { color: red; margin-top: 1rem; display: none; font-size: 0.9rem; }
+
+        /* --- Dashboard Layout --- */
+        #dashboard-screen {
+            display: none;
+            width: 100%;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #0b0f19;
+            color: white;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+        .sidebar-logo {
+            height: 40px;
+            margin-bottom: 3rem;
+            display: block;
+            margin-left: auto; margin-right: auto;
+        }
+        .nav-item {
+            padding: 1rem;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.75rem;
+            transition: all 0.2s;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem 3rem;
+        }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 3rem;
+        }
+        .header h1 { color: #1e293b; font-size: 2rem; }
+        .logout-btn {
+            background: #ef4444; color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; border: none; font-weight: bold;
+        }
+
+        /* --- Stats Cards --- */
+        .stats-grid-dashboard {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: white; padding: 2rem; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex; align-items: center; gap: 1.5rem;
+        }
+        .stat-icon {
+            width: 60px; height: 60px; border-radius: 12px;
+            background: rgba(0, 102, 255, 0.1); color: var(--accent-color);
+            display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+        }
+        .stat-info h3 { font-size: 2.5rem; margin: 0; color: #1e293b; }
+        .stat-info p { margin: 0; color: #64748b; font-weight: 500; }
+
+        /* --- Data Tables --- */
+        .data-section {
+            background: white; padding: 2rem; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: none;
+        }
+        .data-section.active { display: block; }
+        .data-section h2 { margin-bottom: 1.5rem; color: #1e293b; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        th { color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+        td { color: #334155; }
+        .badge {
+            padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+        }
+        .badge-blue { background: rgba(0, 102, 255, 0.1); color: var(--accent-color); }
+        .empty-state { text-align: center; padding: 3rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-box">
+            <img src="https://i.imgur.com/Nu1dGnl.png" alt="Logo">
+            <h2>Admin Login</h2>
+            <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">Default login: admin / 1234</p>
+            <input type="text" id="admin-username" placeholder="Username" value="admin">
+            <input type="password" id="admin-password" placeholder="Password" value="1234">
+            <button class="btn btn-primary" onclick="login()">Access Dashboard</button>
+            <div id="login-error" class="error-msg">Invalid credentials.</div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <img src="https://i.imgur.com/Nu1dGnl.png" alt="Logo" class="sidebar-logo">
+            <div class="nav-item active" onclick="switchTab('candidates')">
+                <i class="fa-solid fa-users"></i> Job Seekers
+            </div>
+            <div class="nav-item" onclick="switchTab('employers')">
+                <i class="fa-solid fa-building"></i> Employer Requests
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header" style="margin-bottom: 1.5rem;">
+                <h1>Admin Dashboard</h1>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div style="background-color: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #ffeeba;">
+                <strong><i class="fas fa-info-circle"></i> Demo Mode:</strong> This dashboard is for demonstration purposes only. Since the website uses Web3Forms for production, all real candidate and employer requests will be sent directly to your email (`dharunashan433@gmail.com`) instead of appearing here.
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid-dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-candidates">0</h3>
+                        <p>Total Candidates Applied</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(10, 92, 91, 0.1); color: var(--secondary-color);"><i class="fa-solid fa-building"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-employers">0</h3>
+                        <p>Total Employer Requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates Table -->
+            <div id="tab-candidates" class="data-section active">
+                <h2>Recent Candidate Applications</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role Applied</th>
+                            <th>Phone</th>
+                            <th>Experience</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidates-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Employers Table -->
+            <div id="tab-employers" class="data-section">
+                <h2>Recent Employer Requests</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Contact Person</th>
+                            <th>Phone</th>
+                            <th>Roles Requested</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employers-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Authentication ---
+        function login() {
+            const user = document.getElementById('admin-username').value;
+            const pass = document.getElementById('admin-password').value;
+            if (user === 'admin' && pass === '1234') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard-screen').style.display = 'flex';
+                sessionStorage.setItem('admin_logged_in', 'true');
+                loadData();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('admin_logged_in');
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('dashboard-screen').style.display = 'none';
+        }
+
+        // Check if already logged in this session
+        if (sessionStorage.getItem('admin_logged_in') === 'true') {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'flex';
+            loadData();
+        }
+
+        // --- Navigation ---
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.querySelectorAll('.data-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        // --- Data Loading (Mock Database via LocalStorage) ---
+        function loadData() {
+            // Load Candidates
+            let candidates = JSON.parse(localStorage.getItem('mock_db_candidates') || '[]');
+            document.getElementById('stat-candidates').innerText = candidates.length;
+            
+            const cBody = document.getElementById('candidates-tbody');
+            if (candidates.length === 0) {
+                cBody.innerHTML = `<tr><td colspan="5" class="empty-state">No candidates have applied yet.</td></tr>`;
+            } else {
+                cBody.innerHTML = candidates.reverse().map(c => `
+                    <tr>
+                        <td style="font-weight: 600;">${c.name}</td>
+                        <td><span class="badge badge-blue">${c.role}</span></td>
+                        <td>${c.phone}</td>
+                        <td>${c.experience}</td>
+                        <td style="color: #94a3b8; font-size: 0.9rem;">${c.date}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Load Employers
+            let employers = JSON.parse(localStorage.getItem('mock_db_employers') || '[]');
+            document.getElementById('stat-employers').innerText = employers.length;
+            
+            const eBody = document.getElementById('employers-tbody');
+            if (employers.length === 0) {
+                eBody.innerHTML = `<tr><td colspan="5" class="empty-state">No employer requests yet.</td></tr>`;
+            } else {
+                eBody.innerHTML = employers.reverse().map(e => `
+                    <tr>
+                        <td style="font-weight: 600;">${e.companyName}</td>
+                        <td>${e.contactPerson}</td>
+                        <td>${e.phone}</td>
+                        <td><span class="badge badge-blue">${e.roles}</span></td>
+                        <td style="color: #94a3b8; font-size: 0.9rem;">${e.date}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+    </script>
+
+
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ta,si',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

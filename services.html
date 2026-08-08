@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexaForce Solutions Services - Temporary staffing, permanent placement, bulk recruitment, and payroll management.">
+    <title>Our Services | NexaForce Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: var(--white);
+            box-shadow: var(--shadow-md);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .comparison-table th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-weight: 500;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(247, 248, 250, 0.5);
+        }
+        @media (max-width: 768px) {
+            .comparison-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo">
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            
+            <div class="nav-lang-switcher">
+                <i class="fas fa-globe"></i>
+                <select id="langSwitcherTop" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="si">සිංහල</option>
+                </select>
+            </div>
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="employers.html">For Employers</a></li>
+                <li><a href="job-seekers.html">For Job Seekers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero" style="padding: 5rem 0 3rem;">
+        <div class="container">
+            <h1>Our Staffing Solutions</h1>
+            <p>Comprehensive workforce solutions tailored to your business operational needs.</p>
+        </div>
+    </header>
+
+    <!-- Detailed Services -->
+    <section class="section section-bg-white">
+        <div class="container">
+            <div class="grid-3 mb-3">
+                <div class="card">
+                    <i class="fas fa-clock card-icon"></i>
+                    <h3>Temporary Staffing</h3>
+                    <p>Ideal for businesses facing sudden workload spikes, seasonal demands, or unexpected absences. We provide skilled and unskilled workers on a short-term basis, ensuring your operations never miss a beat.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user-check card-icon"></i>
+                    <h3>Permanent Placement</h3>
+                    <p>When you need reliable, long-term talent, our permanent placement service delivers. We handle the advertising, screening, and interviewing, presenting you with only the best candidates who align with your company culture.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>Bulk/Mass Recruitment</h3>
+                    <p>Need 50 or 100 workers immediately? Our mass recruitment drives are designed for factories, large-scale events, and major operations. We streamline large-volume hiring without compromising on candidate quality.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-invoice-dollar card-icon"></i>
+                    <h3>Outsourced Manpower / Payroll</h3>
+                    <p>Focus on your core business while we handle the HR administrative burden. We manage the entire lifecycle of the workforce, including payroll, attendance, and compliance, functioning as your external HR department.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bullseye card-icon"></i>
+                    <h3>Industry-Specific Hiring</h3>
+                    <p>Every industry has unique demands. We run tailored recruitment drives utilizing specialized networks to source candidates with the exact skills required for sectors like Hospitality, Logistics, or Manufacturing.</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="mt-3">
+                <h2 class="text-center mb-2">Which Solution is Right For You?</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Best For</th>
+                            <th>Typical Duration</th>
+                            <th>Key Benefit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Temporary Staffing</strong></td>
+                            <td>Seasonal peaks, project-based work</td>
+                            <td>Days to Months</td>
+                            <td>Maximum flexibility without long-term commitment</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Permanent Placement</strong></td>
+                            <td>Core team building, stable growth</td>
+                            <td>Indefinite (Direct Hire)</td>
+                            <td>Dedicated, loyal employees who grow with your business</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bulk Recruitment</strong></td>
+                            <td>Factory openings, large events</td>
+                            <td>Varies</td>
+                            <td>Rapid scaling of workforce in a short timeframe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outsourced Manpower</strong></td>
+                            <td>Companies wanting to reduce HR overhead</td>
+                            <td>Ongoing Contract</td>
+                            <td>Zero administrative burden for payroll and compliance</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-3">
+                <a href="employers.html" class="btn btn-primary">Request Staff Today</a>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer" style="background-color: #214896; color: #ffffff; padding: 4rem 0 2rem; text-align: left;">
+        <div class="container">
+            <div style="max-width: 600px;">
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                    <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo" style="height: 70px;">
+                </a>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0.9;">
+                    Your trusted partner for non-IT<br>
+                    recruitment and staffing across Sri Lanka.<br>
+                    Fast, reliable, and human-centric service.
+                </p>
+                <div style="display: flex; gap: 15px; margin-bottom: 2rem;">
+                    <a href="https://www.facebook.com/share/1DZp5iUzGF/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/in/dharuna-shan-687a34427/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/94769990269" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 2rem; text-align: center; opacity: 0.7; font-size: 0.9rem;">
+                <p>&copy; 2026 NexaForce Solutions (Pvt) Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ta,si',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

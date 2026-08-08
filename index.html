@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexaForce Solutions - Connecting the Right Talent with the Right Business. Premier non-IT recruitment and staffing agency in Sri Lanka.">
+    <title>NexaForce Solutions | Recruitment & Staffing Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Selection Modal (First Visit) -->
+    <div id="langModalOverlay" class="lang-modal-overlay">
+        <div class="lang-modal">
+            <h2>Select Your Language<br><span style="font-size: 1.2rem; color: var(--secondary-color); font-weight: normal;">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும் | ඔබේ භාෂාව තෝරන්න</span></h2>
+            <div class="lang-options">
+                <button class="lang-btn" onclick="selectInitialLanguage('en')">
+                    English
+                </button>
+                <button class="lang-btn" onclick="selectInitialLanguage('ta')">
+                    தமிழ் (Tamil)
+                </button>
+                <button class="lang-btn" onclick="selectInitialLanguage('si')">
+                    සිංහල (Sinhala)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; height: 80px;">
+            <a href="index.html" class="logo">
+                <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo">
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            
+            <div class="nav-lang-switcher" style="margin-left: auto; margin-right: 2rem;">
+                <i class="fas fa-globe" style="color: var(--primary-color);"></i>
+                <select id="langSwitcherTop" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="si">සිංහල</option>
+                </select>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="employers.html">For Employers</a></li>
+                <li><a href="job-seekers.html">For Job Seekers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <!-- Main Header -->
+    <header class="main-header" style="text-align: center; padding: 4rem 1rem 2rem; background: var(--white); margin-top: 0px;">
+        <h1 style="font-size: 3.5rem; color: var(--primary-color);">NexaForce Solutions</h1>
+        <p style="font-size: 1.2rem; color: var(--secondary-color); max-width: 800px; margin: 1rem auto 0;">Connecting the Right Talent with the Right Business across Sri Lanka.</p>
+    </header>
+
+    <!-- Split Hero Section -->
+
+    <section class="split-hero" style="margin-top: 0; padding-top: 0;">
+        <a href="job-seekers.html" class="split-side split-side-left">
+            <div class="split-content">
+                <h2>Find a Job</h2>
+                <p>Browse our extensive list of immediate job openings across Sri Lanka. We connect hardworking individuals with reliable employers.</p>
+                <span class="btn btn-accent"><i class="fas fa-user-tie"></i> Explore Jobs</span>
+            </div>
+        </a>
+        <a href="employers.html" class="split-side split-side-right">
+            <div class="split-content">
+                <h2>Request Staff</h2>
+                <p>Need reliable manpower fast? We provide skilled and unskilled workforce solutions for hotels, factories, construction, and more.</p>
+                <span class="btn btn-primary" style="background: var(--white); color: var(--primary-color);"><i class="fas fa-building"></i> Hire Now</span>
+            </div>
+        </a>
+    </section>
+
+    <!-- Job Categories Accordion Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2>Extensive Job Opportunities</h2>
+                <p class="mt-1">We actively recruit for hundreds of roles across all major non-IT sectors in Sri Lanka.</p>
+            </div>
+            
+            <div class="accordion-container">
+                <!-- Hotel & Hospitality -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-hotel" style="margin-right: 10px;"></i> Hotel & Hospitality</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Steward</span> <a href="job-seekers.html?role=Steward" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Waiter</span> <a href="job-seekers.html?role=Waiter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Waitress</span> <a href="job-seekers.html?role=Waitress" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Kitchen Helper</span> <a href="job-seekers.html?role=Kitchen%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Cook</span> <a href="job-seekers.html?role=Cook" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Chef</span> <a href="job-seekers.html?role=Chef" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Commis Chef</span> <a href="job-seekers.html?role=Commis%20Chef" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Pastry Chef</span> <a href="job-seekers.html?role=Pastry%20Chef" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Tandoor Cook</span> <a href="job-seekers.html?role=Tandoor%20Cook" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>BBQ Cook</span> <a href="job-seekers.html?role=BBQ%20Cook" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Housekeeping Attendant</span> <a href="job-seekers.html?role=Housekeeping%20Attendant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Room Attendant</span> <a href="job-seekers.html?role=Room%20Attendant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Laundry Attendant</span> <a href="job-seekers.html?role=Laundry%20Attendant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Public Area Cleaner</span> <a href="job-seekers.html?role=Public%20Area%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Linen Attendant</span> <a href="job-seekers.html?role=Linen%20Attendant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Dishwasher</span> <a href="job-seekers.html?role=Dishwasher" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Bell Boy</span> <a href="job-seekers.html?role=Bell%20Boy" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Concierge</span> <a href="job-seekers.html?role=Concierge" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Receptionist</span> <a href="job-seekers.html?role=Receptionist" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Hotel Cleaner</span> <a href="job-seekers.html?role=Hotel%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Restaurants & Catering -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-utensils" style="margin-right: 10px;"></i> Restaurants & Catering</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Waiter</span> <a href="job-seekers.html?role=Waiter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Food Runner</span> <a href="job-seekers.html?role=Food%20Runner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Busser</span> <a href="job-seekers.html?role=Busser" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Kitchen Staff</span> <a href="job-seekers.html?role=Kitchen%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Kitchen Helper</span> <a href="job-seekers.html?role=Kitchen%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Kitchen Assistant</span> <a href="job-seekers.html?role=Kitchen%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Cashier</span> <a href="job-seekers.html?role=Cashier" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Cleaner</span> <a href="job-seekers.html?role=Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Food Packer</span> <a href="job-seekers.html?role=Food%20Packer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Catering Assistant</span> <a href="job-seekers.html?role=Catering%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Delivery Rider</span> <a href="job-seekers.html?role=Delivery%20Rider" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Barista</span> <a href="job-seekers.html?role=Barista" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Juice Maker</span> <a href="job-seekers.html?role=Juice%20Maker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Pizza Maker</span> <a href="job-seekers.html?role=Pizza%20Maker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Shawarma Maker</span> <a href="job-seekers.html?role=Shawarma%20Maker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Sandwich Maker</span> <a href="job-seekers.html?role=Sandwich%20Maker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Bakery Assistant</span> <a href="job-seekers.html?role=Bakery%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Juice Counter Staff</span> <a href="job-seekers.html?role=Juice%20Counter%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Events -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-calendar-alt" style="margin-right: 10px;"></i> Events</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Event Crew</span> <a href="job-seekers.html?role=Event%20Crew" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Event Assistant</span> <a href="job-seekers.html?role=Event%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Setup Crew</span> <a href="job-seekers.html?role=Setup%20Crew" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Dismantling Crew</span> <a href="job-seekers.html?role=Dismantling%20Crew" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Stage Crew</span> <a href="job-seekers.html?role=Stage%20Crew" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Decoration Staff</span> <a href="job-seekers.html?role=Decoration%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Ushers</span> <a href="job-seekers.html?role=Ushers" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Registration Staff</span> <a href="job-seekers.html?role=Registration%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Ticketing Staff</span> <a href="job-seekers.html?role=Ticketing%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Security Guard</span> <a href="job-seekers.html?role=Security%20Guard" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Parking Marshal</span> <a href="job-seekers.html?role=Parking%20Marshal" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Cleaner</span> <a href="job-seekers.html?role=Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Sound Assistant</span> <a href="job-seekers.html?role=Sound%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Lighting Assistant</span> <a href="job-seekers.html?role=Lighting%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Banner Installation Crew</span> <a href="job-seekers.html?role=Banner%20Installation%20Crew" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Construction -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-hard-hat" style="margin-right: 10px;"></i> Construction</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>General Labourer</span> <a href="job-seekers.html?role=General%20Labourer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Site Helper</span> <a href="job-seekers.html?role=Site%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Mason</span> <a href="job-seekers.html?role=Mason" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Bricklayer</span> <a href="job-seekers.html?role=Bricklayer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Carpenter</span> <a href="job-seekers.html?role=Carpenter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Shuttering Carpenter</span> <a href="job-seekers.html?role=Shuttering%20Carpenter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Finishing Carpenter</span> <a href="job-seekers.html?role=Finishing%20Carpenter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Painter</span> <a href="job-seekers.html?role=Painter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Spray Painter</span> <a href="job-seekers.html?role=Spray%20Painter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Tile Mason</span> <a href="job-seekers.html?role=Tile%20Mason" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Tile Helper</span> <a href="job-seekers.html?role=Tile%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Electrician</span> <a href="job-seekers.html?role=Electrician" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Electrical Helper</span> <a href="job-seekers.html?role=Electrical%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Plumber</span> <a href="job-seekers.html?role=Plumber" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Plumbing Helper</span> <a href="job-seekers.html?role=Plumbing%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Welder</span> <a href="job-seekers.html?role=Welder" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Fabricator</span> <a href="job-seekers.html?role=Fabricator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Steel Fixer</span> <a href="job-seekers.html?role=Steel%20Fixer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Bar Bender</span> <a href="job-seekers.html?role=Bar%20Bender" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Scaffolder</span> <a href="job-seekers.html?role=Scaffolder" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Scaffolding Helper</span> <a href="job-seekers.html?role=Scaffolding%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Concrete Worker</span> <a href="job-seekers.html?role=Concrete%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Excavator Helper</span> <a href="job-seekers.html?role=Excavator%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Road Worker</span> <a href="job-seekers.html?role=Road%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Asphalt Worker</span> <a href="job-seekers.html?role=Asphalt%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Roofing Worker</span> <a href="job-seekers.html?role=Roofing%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Glass Installer</span> <a href="job-seekers.html?role=Glass%20Installer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Gypsum Installer</span> <a href="job-seekers.html?role=Gypsum%20Installer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Aluminium Fabricator</span> <a href="job-seekers.html?role=Aluminium%20Fabricator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Ceiling Installer</span> <a href="job-seekers.html?role=Ceiling%20Installer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Factories & Manufacturing -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-industry" style="margin-right: 10px;"></i> Factories & Manufacturing</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Factory Worker</span> <a href="job-seekers.html?role=Factory%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Factory Helper</span> <a href="job-seekers.html?role=Factory%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Production Operator</span> <a href="job-seekers.html?role=Production%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Assembly Line Worker</span> <a href="job-seekers.html?role=Assembly%20Line%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Machine Operator</span> <a href="job-seekers.html?role=Machine%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Machine Helper</span> <a href="job-seekers.html?role=Machine%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>CNC Operator</span> <a href="job-seekers.html?role=CNC%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Lathe Operator</span> <a href="job-seekers.html?role=Lathe%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Injection Moulding Operator</span> <a href="job-seekers.html?role=Injection%20Moulding%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Printing Machine Operator</span> <a href="job-seekers.html?role=Printing%20Machine%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Packing Staff</span> <a href="job-seekers.html?role=Packing%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Packing Helper</span> <a href="job-seekers.html?role=Packing%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Labeling Staff</span> <a href="job-seekers.html?role=Labeling%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Material Handler</span> <a href="job-seekers.html?role=Material%20Handler" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Quality Inspector</span> <a href="job-seekers.html?role=Quality%20Inspector" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Warehouse & Logistics -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-boxes" style="margin-right: 10px;"></i> Warehouse & Logistics</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Warehouse Worker</span> <a href="job-seekers.html?role=Warehouse%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Warehouse Helper</span> <a href="job-seekers.html?role=Warehouse%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Picker</span> <a href="job-seekers.html?role=Picker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Packer</span> <a href="job-seekers.html?role=Packer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Loader</span> <a href="job-seekers.html?role=Loader" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Unloader</span> <a href="job-seekers.html?role=Unloader" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Forklift Operator</span> <a href="job-seekers.html?role=Forklift%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Reach Truck Operator</span> <a href="job-seekers.html?role=Reach%20Truck%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Store Keeper</span> <a href="job-seekers.html?role=Store%20Keeper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Inventory Assistant</span> <a href="job-seekers.html?role=Inventory%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Dispatch Assistant</span> <a href="job-seekers.html?role=Dispatch%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Shipping Assistant</span> <a href="job-seekers.html?role=Shipping%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Receiving Clerk</span> <a href="job-seekers.html?role=Receiving%20Clerk" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Stock Controller</span> <a href="job-seekers.html?role=Stock%20Controller" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Parcel Sorter</span> <a href="job-seekers.html?role=Parcel%20Sorter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Office & Corporate -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-building" style="margin-right: 10px;"></i> Office & Corporate</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Office Assistant</span> <a href="job-seekers.html?role=Office%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Office Boy</span> <a href="job-seekers.html?role=Office%20Boy" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Tea Boy</span> <a href="job-seekers.html?role=Tea%20Boy" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Messenger</span> <a href="job-seekers.html?role=Messenger" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Receptionist</span> <a href="job-seekers.html?role=Receptionist" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Data Entry Operator</span> <a href="job-seekers.html?role=Data%20Entry%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Customer Service Executive</span> <a href="job-seekers.html?role=Customer%20Service%20Executive" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Administrative Assistant</span> <a href="job-seekers.html?role=Administrative%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Clerk</span> <a href="job-seekers.html?role=Clerk" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Document Controller</span> <a href="job-seekers.html?role=Document%20Controller" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Office Cleaner</span> <a href="job-seekers.html?role=Office%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Healthcare -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-heartbeat" style="margin-right: 10px;"></i> Healthcare</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Hospital Attendant</span> <a href="job-seekers.html?role=Hospital%20Attendant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Ward Assistant</span> <a href="job-seekers.html?role=Ward%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Patient Care Assistant</span> <a href="job-seekers.html?role=Patient%20Care%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Caregiver</span> <a href="job-seekers.html?role=Caregiver" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Nursing Assistant</span> <a href="job-seekers.html?role=Nursing%20Assistant" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Hospital Cleaner</span> <a href="job-seekers.html?role=Hospital%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Porter</span> <a href="job-seekers.html?role=Porter" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Ambulance Helper</span> <a href="job-seekers.html?role=Ambulance%20Helper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Medical Receptionist</span> <a href="job-seekers.html?role=Medical%20Receptionist" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Security -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-shield-alt" style="margin-right: 10px;"></i> Security</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Security Guard</span> <a href="job-seekers.html?role=Security%20Guard" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Security Supervisor</span> <a href="job-seekers.html?role=Security%20Supervisor" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>CCTV Operator</span> <a href="job-seekers.html?role=CCTV%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Bouncer</span> <a href="job-seekers.html?role=Bouncer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Gate Keeper</span> <a href="job-seekers.html?role=Gate%20Keeper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Patrol Officer</span> <a href="job-seekers.html?role=Patrol%20Officer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Parking Security</span> <a href="job-seekers.html?role=Parking%20Security" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Access Control Officer</span> <a href="job-seekers.html?role=Access%20Control%20Officer" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Cleaning & Facility Management -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-broom" style="margin-right: 10px;"></i> Cleaning & Facility Mgt</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <ul class="job-list">
+                            <li><span>Janitor</span> <a href="job-seekers.html?role=Janitor" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Office Cleaner</span> <a href="job-seekers.html?role=Office%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>House Cleaner</span> <a href="job-seekers.html?role=House%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Housekeeper</span> <a href="job-seekers.html?role=Housekeeper" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Toilet Cleaner</span> <a href="job-seekers.html?role=Toilet%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Deep Cleaning Staff</span> <a href="job-seekers.html?role=Deep%20Cleaning%20Staff" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Carpet Cleaner</span> <a href="job-seekers.html?role=Carpet%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Window Cleaner</span> <a href="job-seekers.html?role=Window%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Glass Cleaner</span> <a href="job-seekers.html?role=Glass%20Cleaner" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                            <li><span>Pressure Washer Operator</span> <a href="job-seekers.html?role=Pressure%20Washer%20Operator" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Gardener</span> <a href="job-seekers.html?role=Gardener" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Landscaping Worker</span> <a href="job-seekers.html?role=Landscaping%20Worker" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Pest Control Technician</span> <a href="job-seekers.html?role=Pest%20Control%20Technician" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li><li><span>Waste Collector</span> <a href="job-seekers.html?role=Waste%20Collector" class="btn btn-primary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; margin-left: 10px; display: inline-block;">Apply</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Other Categories (Simplified for brevity but representing the remaining) -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h3><i class="fas fa-ellipsis-h" style="margin-right: 10px;"></i> Retail, Agriculture, Transport & More</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding: 1rem 2rem;">
+                            <p style="margin-bottom: 1rem;">We also heavily recruit for:</p>
+                            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                                <div>
+                                    <h4 style="color: var(--primary-color);">Retail & Supermarkets</h4>
+                                    <ul style="list-style: circle; margin-left: 1.5rem; color: var(--text-color);">
+                                        <li>Cashier, Sales Assistant, Shelf Stacker, Merchandiser</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--primary-color);">Agriculture</h4>
+                                    <ul style="list-style: circle; margin-left: 1.5rem; color: var(--text-color);">
+                                        <li>Farm Worker, Harvest Worker, Fruit Picker, Dairy Farm Worker</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--primary-color);">Transport</h4>
+                                    <ul style="list-style: circle; margin-left: 1.5rem; color: var(--text-color);">
+                                        <li>Heavy Vehicle Driver, Delivery Driver, Dispatch Staff</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--primary-color);">Marine & Airports</h4>
+                                    <ul style="list-style: circle; margin-left: 1.5rem; color: var(--text-color);">
+                                        <li>Cargo Handler, Ground Crew, Baggage Handler</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--primary-color);">Garments & Textile</h4>
+                                    <ul style="list-style: circle; margin-left: 1.5rem; color: var(--text-color);">
+                                        <li>Machine Operator, Tailor, Quality Checker</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer" style="background-color: #214896; color: #ffffff; padding: 4rem 0 2rem; text-align: left;">
+        <div class="container">
+            <div style="max-width: 600px;">
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                    <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo" style="height: 70px;">
+                </a>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0.9;">
+                    Your trusted partner for non-IT<br>
+                    recruitment and staffing across Sri Lanka.<br>
+                    Fast, reliable, and human-centric service.
+                </p>
+                <div style="display: flex; gap: 15px; margin-bottom: 2rem;">
+                    <a href="https://www.facebook.com/share/1DZp5iUzGF/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/in/dharuna-shan-687a34427/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/94769990269" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 2rem; text-align: center; opacity: 0.7; font-size: 0.9rem;">
+                <p>&copy; 2026 NexaForce Solutions (Pvt) Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ta,si',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

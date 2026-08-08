@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact NexaForce Solutions for staffing needs in Sri Lanka. Phone, email, address, and WhatsApp.">
+    <title>Contact Us | NexaForce Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo">
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            
+            <div class="nav-lang-switcher">
+                <i class="fas fa-globe"></i>
+                <select id="langSwitcherTop" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="si">සිංහල</option>
+                </select>
+            </div>
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="employers.html">For Employers</a></li>
+                <li><a href="job-seekers.html">For Job Seekers</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 5rem 0 3rem;">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We're here to help with your workforce solutions or job search.</p>
+        </div>
+    </header>
+
+    <section class="section section-bg-white">
+        <div class="container">
+            <div class="form-row" style="gap: 4rem;">
+                <div>
+                    <h2 class="mb-2">Get In Touch</h2>
+                    <p class="mb-2" style="font-size: 1.1rem;">Whether you're an employer looking to hire or a candidate looking for your next role, our team is ready to assist you.</p>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt" style="color: var(--secondary-color); width: 25px;"></i> Head Office</h4>
+                        <p style="opacity: 0.8; margin-left: 25px;">No. 19, Stonycliff, Kotagala,<br>Nuwara Eliya District,<br>Central Province, Sri Lanka, 22080</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;"><i class="fas fa-phone-alt" style="color: var(--secondary-color); width: 25px;"></i> Phone</h4>
+                        <p style="opacity: 0.8; margin-left: 25px;"><a href="tel:+94769990269">+94 76 999 0269</a></p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;"><i class="fas fa-envelope" style="color: var(--secondary-color); width: 25px;"></i> Email</h4>
+                        <p style="opacity: 0.8; margin-left: 25px;"><a href="mailto:dharunashan433@gmail.com">dharunashan433@gmail.com</a></p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;"><i class="fas fa-clock" style="color: var(--secondary-color); width: 25px;"></i> Office Hours</h4>
+                        <p style="opacity: 0.8; margin-left: 25px;">Monday - Friday: 8:30 AM - 5:30 PM<br>Saturday: 9:00 AM - 1:00 PM<br>Sunday: Closed</p>
+                    </div>
+
+                    <a href="https://wa.me/94769990269" class="btn btn-outline" style="border-color: #25D366; color: #25D366; width: 100%; justify-content: center; margin-top: 1rem;" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+
+                <!-- General Contact Form -->
+                <div>
+                    <div class="form-container" style="padding: 2rem;">
+                        <h3 class="mb-2" style="color: var(--primary-color);">Send Us A Message</h3>
+                        <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+                            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" name="name" class="form-control" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" name="phone" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <input type="text" name="subject" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea name="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Embed -->
+            <div class="mt-3">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31671.187309990393!2d80.5735165!3d6.9427072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3800cf8c4a013%3A0xb3cf565b90cd5693!2sKotagala%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus" width="100%" height="450" style="border:0; border-radius: 8px; box-shadow: var(--shadow-md);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer" style="background-color: #214896; color: #ffffff; padding: 4rem 0 2rem; text-align: left;">
+        <div class="container">
+            <div style="max-width: 600px;">
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                    <img src="https://i.imgur.com/Nu1dGnl.png" alt="NexaForce Solutions" class="site-logo" style="height: 70px;">
+                </a>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0.9;">
+                    Your trusted partner for non-IT<br>
+                    recruitment and staffing across Sri Lanka.<br>
+                    Fast, reliable, and human-centric service.
+                </p>
+                <div style="display: flex; gap: 15px; margin-bottom: 2rem;">
+                    <a href="https://www.facebook.com/share/1DZp5iUzGF/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/in/dharuna-shan-687a34427/" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/94769990269" target="_blank" style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255,255,255,0.15); border-radius: 50%; color: #ffffff; font-size: 1.2rem; text-decoration: none; transition: 0.3s;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 2rem; text-align: center; opacity: 0.7; font-size: 0.9rem;">
+                <p>&copy; 2026 NexaForce Solutions (Pvt) Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    
+    <!-- Google Translate Script -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ta,si',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
